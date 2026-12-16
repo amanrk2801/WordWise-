@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WordWise Privacy Policy</title>
+  <style>
+    :root { --bg: #ffffff; --fg: #1f2330; --muted: #5b6275; --accent: #6d4aff; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #15161c; --fg: #e8e9ef; --muted: #a3a8b8; --accent: #a891ff; } }
+    body { background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, sans-serif; margin: 0; padding: 32px 16px; }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 { margin-top: 0; } h2 { margin-top: 2em; font-size: 1.15em; }
+    a { color: var(--accent); } .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>WordWise Privacy Policy</h1>
+  <p class="muted">Last updated: 7 November 2026</p>
+
+  <p>WordWise is a browser extension that explains words and sentences you select on web pages. This page explains what data it uses and where that data goes.</p>
+
+  <h2>What WordWise collects</h2>
+  <p>WordWise has no server of its own and does not collect, sell or share your personal data. The developer never receives any of your data.</p>
+
+  <h2>Data sent to the AI provider you choose</h2>
+  <p>When you ask WordWise to explain a selection, it sends <b>only the text you selected</b>, the sentence around it (to pick the right meaning) and your chosen language to the AI provider you picked in Settings:</p>
+  <ul>
+    <li><b>Google Gemini (cloud):</b> the text is sent to Google's Gemini API using <b>your own</b> API key. Google's handling of that data is covered by the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API Terms</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+    <li><b>Ollama (local):</b> the text is sent to Ollama running on your own computer (<code>localhost</code>) and never leaves your device.</li>
+  </ul>
+  <p>WordWise does not read or send anything from a page unless you choose to explain a selection (right-click menu or keyboard shortcut).</p>
+
+  <h2>Data stored on your device</h2>
+  <p>The following is saved in your browser's extension storage on your own device. It is never uploaded anywhere by WordWise:</p>
+  <ul>
+    <li>Your settings: chosen provider, language, model names and Ollama address.</li>
+    <li>Your Gemini API key, if you enter one. It is only ever sent to Google's Gemini API.</li>
+    <li>"My Words": a history of up to 300 words you looked up, with their explanations. You can clear it at any time from the toolbar popup.</li>
+  </ul>
+  <p>Removing the extension deletes all of this data.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><b>Context menus, active tab, scripting:</b> to add "Explain with WordWise" to the right-click menu and show the explanation popup on the page you are reading, only when you ask.</li>
+    <li><b>Storage:</b> to save your settings and word history on your device.</li>
+    <li><b>Access to generativelanguage.googleapis.com:</b> to call the Gemini API with your key.</li>
+    <li><b>Access to localhost and declarativeNetRequest:</b> to talk to Ollama on your own computer. Ollama blocks browser extensions by default, so WordWise adjusts the request header of its own requests to localhost only.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>WordWise is not directed at children under 13 and does not knowingly collect data from them.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new date. Questions: <a href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a>.</p>
+</main>
+</body>
+</html>

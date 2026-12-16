@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "WordWise — Ollama model comparison",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "One request that compares Ollama models for WordWise (English ⇄ Hindi), using the exact prompt the extension sends.\n\nHOW TO USE\n1. Postman Settings → General → Request timeout = 0 (local models can take minutes).\n2. Optional: set the collection variable \"models\" to the models you want, comma-separated\n   (e.g. \"qwen2.5:3b, gemma4:12b\"). Leave it empty to test every installed chat model.\n3. Send \"Compare models\" and wait (progress shows in the Postman Console).\n4. Open the Visualize tab: ranking + every model's answer per test."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:11434"
+    },
+    {
+      "key": "models",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Compare models",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Runs every test case on every model, then shows a ranking in the Visualize tab.",
+              "const BASE = pm.variables.get('baseUrl');",
+              "const CASES = [{\"name\":\"EN→HI word in context: reluctant\",\"kind\":\"explain\",\"groups\":[[\"अनिच्छ\",\"हिचकिच\",\"अनमन\",\"मन नहीं\",\"झिझक\"]],\"isWord\":true,\"englishHeadword\":false,\"body\":{\"messages\":[{\"role\":\"system\",\"content\":\"You are an English tutor for a Hindi speaker. Explain the selected text as JSON.\\nIf the text is English, translate into Hindi; otherwise translate into English and teach the English word. Write Hindi in native script. Use simple English.\\n- kind: word | phrase | sentence\\n- headword: the English word/phrase taught (sentence: the sentence)\\n- pronunciation: IPA of headword (\\\"\\\" for a sentence)\\n- translation: natural, accurate translation\\n- meaning: in ENGLISH, one short sentence using only very common words; meaningTranslated: the same meaning in Hindi\\n- wordForms: 2-5 real words of the same family, including headword and its base form, e.g. decide (verb), decision (noun), decisions (plural noun), each with a short Hindi translation ([] for a sentence)\\n- synonyms: up to 6 similar English words ([] for a sentence)\\n- examples: 4 short everyday English sentences using it (3 for a sentence), each with Hindi translation; show different common uses (daily life, work, business, sports...)\\n- usage: in ENGLISH, 2-3 areas where it is commonly used; area: 1-2 words (e.g. Business), note: 2-4 words on what it means there (e.g. company deals) ([] for a sentence)\"},{\"role\":\"user\",\"content\":\"Selected text:\\n\\\"\\\"\\\"reluctant\\\"\\\"\\\"\\nThe text is English. Translate it into Hindi.\\nIt appears in this sentence (use it to pick the right meaning):\\n\\\"\\\"\\\"She was reluctant to share her notes with the new team because she feared criticism.\\\"\\\"\\\"\"}],\"format\":{\"type\":\"object\",\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"word\",\"phrase\",\"sentence\"]},\"headword\":{\"type\":\"string\"},\"pronunciation\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"},\"meaning\":{\"type\":\"string\"},\"meaningTranslated\":{\"type\":\"string\"},\"wordForms\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"word\":{\"type\":\"string\"},\"type\":{\"type\":\"string\",\"enum\":[\"verb\",\"past tense\",\"noun\",\"plural noun\",\"adjective\",\"adverb\",\"other\"]},\"translation\":{\"type\":\"string\"}},\"required\":[\"word\",\"type\",\"translation\"]}},\"synonyms\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"examples\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"sentence\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"}},\"required\":[\"sentence\",\"translation\"]}},\"usage\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"area\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"}},\"required\":[\"area\",\"note\"]}}},\"required\":[\"kind\",\"headword\",\"pronunciation\",\"translation\",\"meaning\",\"meaningTranslated\",\"wordForms\",\"synonyms\",\"examples\",\"usage\"]},\"stream\":false,\"think\":false,\"keep_alive\":\"30m\",\"options\":{\"temperature\":0.4,\"num_ctx\":4096}}},{\"name\":\"EN→HI word: meticulous\",\"kind\":\"explain\",\"groups\":[[\"सावधान\",\"बारीक\",\"सूक्ष्म\",\"सतर्क\",\"ध्यान\"]],\"isWord\":true,\"englishHeadword\":false,\"body\":{\"messages\":[{\"role\":\"system\",\"content\":\"You are an English tutor for a Hindi speaker. Explain the selected text as JSON.\\nIf the text is English, translate into Hindi; otherwise translate into English and teach the English word. Write Hindi in native script. Use simple English.\\n- kind: word | phrase | sentence\\n- headword: the English word/phrase taught (sentence: the sentence)\\n- pronunciation: IPA of headword (\\\"\\\" for a sentence)\\n- translation: natural, accurate translation\\n- meaning: in ENGLISH, one short sentence using only very common words; meaningTranslated: the same meaning in Hindi\\n- wordForms: 2-5 real words of the same family, including headword and its base form, e.g. decide (verb), decision (noun), decisions (plural noun), each with a short Hindi translation ([] for a sentence)\\n- synonyms: up to 6 similar English words ([] for a sentence)\\n- examples: 4 short everyday English sentences using it (3 for a sentence), each with Hindi translation; show different common uses (daily life, work, business, sports...)\\n- usage: in ENGLISH, 2-3 areas where it is commonly used; area: 1-2 words (e.g. Business), note: 2-4 words on what it means there (e.g. company deals) ([] for a sentence)\"},{\"role\":\"user\",\"content\":\"Selected text:\\n\\\"\\\"\\\"meticulous\\\"\\\"\\\"\\nThe text is English. Translate it into Hindi.\"}],\"format\":{\"type\":\"object\",\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"word\",\"phrase\",\"sentence\"]},\"headword\":{\"type\":\"string\"},\"pronunciation\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"},\"meaning\":{\"type\":\"string\"},\"meaningTranslated\":{\"type\":\"string\"},\"wordForms\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"word\":{\"type\":\"string\"},\"type\":{\"type\":\"string\",\"enum\":[\"verb\",\"past tense\",\"noun\",\"plural noun\",\"adjective\",\"adverb\",\"other\"]},\"translation\":{\"type\":\"string\"}},\"required\":[\"word\",\"type\",\"translation\"]}},\"synonyms\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"examples\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"sentence\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"}},\"required\":[\"sentence\",\"translation\"]}},\"usage\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"area\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"}},\"required\":[\"area\",\"note\"]}}},\"required\":[\"kind\",\"headword\",\"pronunciation\",\"translation\",\"meaning\",\"meaningTranslated\",\"wordForms\",\"synonyms\",\"examples\",\"usage\"]},\"stream\":false,\"think\":false,\"keep_alive\":\"30m\",\"options\":{\"temperature\":0.4,\"num_ctx\":4096}}},{\"name\":\"EN→HI idiom: break the ice\",\"kind\":\"explain\",\"groups\":[[\"झिझक\",\"बातचीत\",\"संकोच\",\"माहौल\",\"चुप्पी\",\"सहज\"]],\"isWord\":false,\"englishHeadword\":false,\"body\":{\"messages\":[{\"role\":\"system\",\"content\":\"You are an English tutor for a Hindi speaker. Explain the selected text as JSON.\\nIf the text is English, translate into Hindi; otherwise translate into English and teach the English word. Write Hindi in native script. Use simple English.\\n- kind: word | phrase | sentence\\n- headword: the English word/phrase taught (sentence: the sentence)\\n- pronunciation: IPA of headword (\\\"\\\" for a sentence)\\n- translation: natural, accurate translation\\n- meaning: in ENGLISH, one short sentence using only very common words; meaningTranslated: the same meaning in Hindi\\n- wordForms: 2-5 real words of the same family, including headword and its base form, e.g. decide (verb), decision (noun), decisions (plural noun), each with a short Hindi translation ([] for a sentence)\\n- synonyms: up to 6 similar English words ([] for a sentence)\\n- examples: 4 short everyday English sentences using it (3 for a sentence), each with Hindi translation; show different common uses (daily life, work, business, sports...)\\n- usage: in ENGLISH, 2-3 areas where it is commonly used; area: 1-2 words (e.g. Business), note: 2-4 words on what it means there (e.g. company deals) ([] for a sentence)\"},{\"role\":\"user\",\"content\":\"Selected text:\\n\\\"\\\"\\\"break the ice\\\"\\\"\\\"\\nThe text is English. Translate it into Hindi.\\nIt appears in this sentence (use it to pick the right meaning):\\n\\\"\\\"\\\"He told a funny story to break the ice at the start of the meeting.\\\"\\\"\\\"\"}],\"format\":{\"type\":\"object\",\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"word\",\"phrase\",\"sentence\"]},\"headword\":{\"type\":\"string\"},\"pronunciation\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"},\"meaning\":{\"type\":\"string\"},\"meaningTranslated\":{\"type\":\"string\"},\"wordForms\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"word\":{\"type\":\"string\"},\"type\":{\"type\":\"string\",\"enum\":[\"verb\",\"past tense\",\"noun\",\"plural noun\",\"adjective\",\"adverb\",\"other\"]},\"translation\":{\"type\":\"string\"}},\"required\":[\"word\",\"type\",\"translation\"]}},\"synonyms\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"examples\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"sentence\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"}},\"required\":[\"sentence\",\"translation\"]}},\"usage\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"area\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"}},\"required\":[\"area\",\"note\"]}}},\"required\":[\"kind\",\"headword\",\"pronunciation\",\"translation\",\"meaning\",\"meaningTranslated\",\"wordForms\",\"synonyms\",\"examples\",\"usage\"]},\"stream\":false,\"think\":false,\"keep_alive\":\"30m\",\"options\":{\"temperature\":0.4,\"num_ctx\":4096}}},{\"name\":\"EN→HI sentence\",\"kind\":\"explain\",\"groups\":[[\"बारिश\",\"वर्षा\"],[\"मैच\"]],\"isWord\":false,\"englishHeadword\":false,\"body\":{\"messages\":[{\"role\":\"system\",\"content\":\"You are an English tutor for a Hindi speaker. Explain the selected text as JSON.\\nIf the text is English, translate into Hindi; otherwise translate into English and teach the English word. Write Hindi in native script. Use simple English.\\n- kind: word | phrase | sentence\\n- headword: the English word/phrase taught (sentence: the sentence)\\n- pronunciation: IPA of headword (\\\"\\\" for a sentence)\\n- translation: natural, accurate translation\\n- meaning: in ENGLISH, one short sentence using only very common words; meaningTranslated: the same meaning in Hindi\\n- wordForms: 2-5 real words of the same family, including headword and its base form, e.g. decide (verb), decision (noun), decisions (plural noun), each with a short Hindi translation ([] for a sentence)\\n- synonyms: up to 6 similar English words ([] for a sentence)\\n- examples: 4 short everyday English sentences using it (3 for a sentence), each with Hindi translation; show different common uses (daily life, work, business, sports...)\\n- usage: in ENGLISH, 2-3 areas where it is commonly used; area: 1-2 words (e.g. Business), note: 2-4 words on what it means there (e.g. company deals) ([] for a sentence)\"},{\"role\":\"user\",\"content\":\"Selected text:\\n\\\"\\\"\\\"Despite the heavy rain, the match went ahead as scheduled.\\\"\\\"\\\"\\nThe text is English. Translate it into Hindi.\"}],\"format\":{\"type\":\"object\",\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"word\",\"phrase\",\"sentence\"]},\"headword\":{\"type\":\"string\"},\"pronunciation\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"},\"meaning\":{\"type\":\"string\"},\"meaningTranslated\":{\"type\":\"string\"},\"wordForms\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"word\":{\"type\":\"string\"},\"type\":{\"type\":\"string\",\"enum\":[\"verb\",\"past tense\",\"noun\",\"plural noun\",\"adjective\",\"adverb\",\"other\"]},\"translation\":{\"type\":\"string\"}},\"required\":[\"word\",\"type\",\"translation\"]}},\"synonyms\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"examples\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"sentence\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"}},\"required\":[\"sentence\",\"translation\"]}},\"usage\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"area\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"}},\"required\":[\"area\",\"note\"]}}},\"required\":[\"kind\",\"headword\",\"pronunciation\",\"translation\",\"meaning\",\"meaningTranslated\",\"wordForms\",\"synonyms\",\"examples\",\"usage\"]},\"stream\":false,\"think\":false,\"keep_alive\":\"30m\",\"options\":{\"temperature\":0.4,\"num_ctx\":4096}}},{\"name\":\"HI→EN word: खुश\",\"kind\":\"translate-to-en\",\"groups\":[[\"happy\",\"glad\",\"pleased\",\"joyful\"]],\"isWord\":false,\"englishHeadword\":false,\"body\":{\"messages\":[{\"role\":\"user\",\"content\":\"Translate this Hindi text into natural English. Reply with ONLY the English translation, nothing else.\\n\\nखुश\"}],\"stream\":false,\"think\":false,\"keep_alive\":\"30m\",\"options\":{\"temperature\":0.4,\"num_ctx\":4096}}},{\"name\":\"HI→EN sentence\",\"kind\":\"translate-to-en\",\"groups\":[[\"office\",\"work\"],[\"early\",\"quickly\",\"soon\"],[\"tomorrow\"]],\"isWord\":false,\"englishHeadword\":false,\"body\":{\"messages\":[{\"role\":\"user\",\"content\":\"Translate this Hindi text into natural English. Reply with ONLY the English translation, nothing else.\\n\\nमुझे कल सुबह जल्दी ऑफिस जाना है।\"}],\"stream\":false,\"think\":false,\"keep_alive\":\"30m\",\"options\":{\"temperature\":0.4,\"num_ctx\":4096}}},{\"name\":\"HI→EN explain in one step: उदास\",\"kind\":\"explain\",\"groups\":[[\"sad\",\"unhappy\",\"gloomy\",\"depressed\",\"sorrow\"]],\"isWord\":true,\"englishHeadword\":true,\"body\":{\"messages\":[{\"role\":\"system\",\"content\":\"You are an English tutor for a Hindi speaker. Explain the selected text as JSON.\\nIf the text is English, translate into Hindi; otherwise translate into English and teach the English word. Write Hindi in native script. Use simple English.\\n- kind: word | phrase | sentence\\n- headword: the English word/phrase taught (sentence: the sentence)\\n- pronunciation: IPA of headword (\\\"\\\" for a sentence)\\n- translation: natural, accurate translation\\n- meaning: in ENGLISH, one short sentence using only very common words; meaningTranslated: the same meaning in Hindi\\n- wordForms: 2-5 real words of the same family, including headword and its base form, e.g. decide (verb), decision (noun), decisions (plural noun), each with a short Hindi translation ([] for a sentence)\\n- synonyms: up to 6 similar English words ([] for a sentence)\\n- examples: 4 short everyday English sentences using it (3 for a sentence), each with Hindi translation; show different common uses (daily life, work, business, sports...)\\n- usage: in ENGLISH, 2-3 areas where it is commonly used; area: 1-2 words (e.g. Business), note: 2-4 words on what it means there (e.g. company deals) ([] for a sentence)\"},{\"role\":\"user\",\"content\":\"Selected text:\\n\\\"\\\"\\\"उदास\\\"\\\"\\\"\\nThe text is NOT English (probably Hindi). Translate it into English. headword MUST be the English word/phrase, and all examples must use that English word.\"}],\"format\":{\"type\":\"object\",\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"word\",\"phrase\",\"sentence\"]},\"headword\":{\"type\":\"string\"},\"pronunciation\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"},\"meaning\":{\"type\":\"string\"},\"meaningTranslated\":{\"type\":\"string\"},\"wordForms\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"word\":{\"type\":\"string\"},\"type\":{\"type\":\"string\",\"enum\":[\"verb\",\"past tense\",\"noun\",\"plural noun\",\"adjective\",\"adverb\",\"other\"]},\"translation\":{\"type\":\"string\"}},\"required\":[\"word\",\"type\",\"translation\"]}},\"synonyms\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"examples\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"sentence\":{\"type\":\"string\"},\"translation\":{\"type\":\"string\"}},\"required\":[\"sentence\",\"translation\"]}},\"usage\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"area\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"}},\"required\":[\"area\",\"note\"]}}},\"required\":[\"kind\",\"headword\",\"pronunciation\",\"translation\",\"meaning\",\"meaningTranslated\",\"wordForms\",\"synonyms\",\"examples\",\"usage\"]},\"stream\":false,\"think\":false,\"keep_alive\":\"30m\",\"options\":{\"temperature\":0.4,\"num_ctx\":4096}}},{\"name\":\"EN→HI plain sentence\",\"kind\":\"translate-to-hi\",\"groups\":[[\"सुबह\"],[\"इंतज़ार\",\"इंतजार\",\"प्रतीक्षा\",\"राह\"]],\"isWord\":false,\"englishHeadword\":false,\"body\":{\"messages\":[{\"role\":\"user\",\"content\":\"Translate this English text into natural Hindi. Reply with ONLY the Hindi translation, nothing else.\\n\\nI have been waiting for you since morning.\"}],\"stream\":false,\"think\":false,\"keep_alive\":\"30m\",\"options\":{\"temperature\":0.4,\"num_ctx\":4096}}}];",
+              "const TEMPLATE = \"\\n<style>\\n  body { font-family: Segoe UI, sans-serif; font-size: 13px; }\\n  table { border-collapse: collapse; margin-bottom: 20px; }\\n  th, td { border: 1px solid #ddd; padding: 6px 9px; text-align: left; vertical-align: top; }\\n  th { background: #f6f6f8; }\\n  .best { background: #e3f6ec; font-weight: 600; }\\n  .ok { color: #1a7f4b; font-weight: 600; } .bad { color: #b4232c; font-weight: 600; }\\n  .ans { max-width: 340px; }\\n</style>\\n<h3>WordWise — Ollama model comparison (English ⇄ Hindi)</h3>\\n{{#if error}}<p class=\\\"bad\\\">{{error}}</p>{{/if}}\\n<table>\\n  <tr><th>Rank</th><th>Model</th><th>Quality score</th><th>Checks passed</th><th>Avg time / test</th><th>Speed</th></tr>\\n  {{#each ranking}}<tr class=\\\"{{#if @first}}best{{/if}}\\\"><td>{{rank}}</td><td>{{model}}</td><td>{{score}}%</td><td>{{passed}}/{{total}}</td><td>{{secs}} s</td><td>{{tps}} tok/s</td></tr>{{/each}}\\n</table>\\n<h4>Answers per test — read the Hindi yourself too</h4>\\n<table>\\n  <tr><th>Test</th>{{#each modelNames}}<th>{{this}}</th>{{/each}}</tr>\\n  {{#each grid}}<tr><td><b>{{name}}</b></td>{{#each cells}}<td class=\\\"ans\\\"><span class=\\\"{{cls}}\\\">{{passed}}/{{total}}</span> · {{secs}} s<br>{{answer}}{{#if notes}}<br><small class=\\\"bad\\\">✗ {{notes}}</small>{{/if}}</td>{{/each}}</tr>{{/each}}\\n</table>\\n<p>Quality score = % of automatic checks passed (valid JSON, all parts filled, Hindi in Devanagari, correct translation words, similar words).</p>\";",
+              "const DEVANAGARI = /[\\u0900-\\u097F]/;",
+              "",
+              "const installed = ((pm.response.json() || {}).models || [])",
+              "  .filter((m) => (Array.isArray(m.capabilities) ? m.capabilities.includes('completion') : !/embed/i.test(m.name)))",
+              "  .map((m) => m.name);",
+              "const wanted = String(pm.variables.get('models') || '').split(',').map((s) => s.trim()).filter(Boolean);",
+              "const MODELS = wanted.length ? wanted : installed;",
+              "",
+              "function post(path, body) {",
+              "  return new Promise((resolve) => pm.sendRequest({",
+              "    url: BASE + path, method: 'POST',",
+              "    header: [{ key: 'Content-Type', value: 'application/json' }],",
+              "    body: { mode: 'raw', raw: JSON.stringify(body) },",
+              "  }, (err, res) => {",
+              "    if (err) return resolve({ code: 0, json: { error: String(err) } });",
+              "    let json = {};",
+              "    try { json = res.json(); } catch (e) {}",
+              "    resolve({ code: res.code, json });",
+              "  }));",
+              "}",
+              "",
+              "function grade(c, res) {",
+              "  let passed = 0, total = 0; const notes = [];",
+              "  const check = (name, fn) => { total++; let ok = false; try { ok = !!fn(); } catch (e) {} if (ok) passed++; else notes.push(name); };",
+              "  const r = res.json || {};",
+              "  check('HTTP 200', () => res.code === 200);",
+              "  const content = (r.message && r.message.content) || '';",
+              "  let answer = content;",
+              "  if (c.kind === 'explain') {",
+              "    let d = null;",
+              "    check('valid JSON', () => (d = JSON.parse(content)));",
+              "    d = d || {};",
+              "    check('translation + meaning + 3 examples', () => d.translation && d.meaning && (d.examples || []).length >= 3);",
+              "    check('Hindi meaning in Devanagari', () => DEVANAGARI.test(d.meaningTranslated || ''));",
+              "    check('examples translated to Hindi', () => (d.examples || []).filter((e) => DEVANAGARI.test(e.translation || '')).length >= 3);",
+              "    if (c.isWord) check('2+ similar words', () => (d.synonyms || []).length >= 2);",
+              "    if (c.englishHeadword) check('headword is English', () => /^[A-Za-z][A-Za-z' -]*$/.test(String(d.headword || '').trim()));",
+              "    answer = c.englishHeadword ? (d.headword || '') + ' — ' + (d.translation || '') : (d.translation || '');",
+              "    if (d.meaningTranslated) answer += ' | ' + d.meaningTranslated;",
+              "  } else {",
+              "    check(c.kind === 'translate-to-hi' ? 'answer in Devanagari' : 'answer in English',",
+              "      () => (c.kind === 'translate-to-hi' ? DEVANAGARI.test(content) : /[A-Za-z]/.test(content) && !DEVANAGARI.test(content)));",
+              "    check('short answer', () => content.trim().split(/\\s+/).length <= 25);",
+              "  }",
+              "  const target = c.englishHeadword || c.kind !== 'explain' ? answer : answer.split(' | ')[0];",
+              "  c.groups.forEach((g) => check('contains ' + g.join('/'), () => g.some((w) => target.toLowerCase().includes(w.toLowerCase()))));",
+              "  if (r.error) answer = 'ERROR: ' + r.error;",
+              "  return {",
+              "    passed, total, notes: notes.join('; '), answer: answer || '(empty)',",
+              "    secs: r.total_duration ? +(r.total_duration / 1e9).toFixed(1) : 0,",
+              "    tps: r.eval_count && r.eval_duration ? +(r.eval_count / (r.eval_duration / 1e9)).toFixed(1) : 0,",
+              "  };",
+              "}",
+              "",
+              "(async () => {",
+              "  if (!MODELS.length) return pm.visualizer.set(TEMPLATE, { error: 'No models found. Pull one with: ollama pull qwen2.5:3b' });",
+              "  const results = {}; // model -> case -> result",
+              "  for (const model of MODELS) {",
+              "    console.log('Loading ' + model + ' …');",
+              "    await post('/api/generate', { model, prompt: '', keep_alive: '30m' }); // load first so timings are fair",
+              "    results[model] = {};",
+              "    for (const c of CASES) {",
+              "      const g = grade(c, await post('/api/chat', Object.assign({ model }, c.body)));",
+              "      results[model][c.name] = g;",
+              "      console.log('[' + model + '] ' + c.name + ': ' + g.passed + '/' + g.total + ' · ' + g.secs + ' s · ' + g.answer);",
+              "    }",
+              "    await post('/api/generate', { model, keep_alive: 0 }); // unload to free RAM for the next model",
+              "  }",
+              "",
+              "  const ranking = MODELS.map((model) => {",
+              "    const xs = Object.values(results[model]);",
+              "    const passed = xs.reduce((s, x) => s + x.passed, 0), total = xs.reduce((s, x) => s + x.total, 0);",
+              "    return {",
+              "      model, passed, total, score: total ? Math.round((passed / total) * 100) : 0,",
+              "      secs: (xs.reduce((s, x) => s + x.secs, 0) / xs.length).toFixed(1),",
+              "      tps: (xs.reduce((s, x) => s + x.tps, 0) / xs.length).toFixed(1),",
+              "    };",
+              "  }).sort((a, b) => b.score - a.score || a.secs - b.secs).map((m, i) => Object.assign(m, { rank: i + 1 }));",
+              "  const modelNames = ranking.map((m) => m.model);",
+              "  const grid = CASES.map((c) => ({",
+              "    name: c.name,",
+              "    cells: modelNames.map((m) => { const x = results[m][c.name]; return Object.assign({ cls: x.passed === x.total ? 'ok' : 'bad' }, x); }),",
+              "  }));",
+              "",
+              "  ranking.forEach((m) => pm.test('#' + m.rank + ' ' + m.model + ' — ' + m.score + '% · ' + m.secs + ' s/test', () => {}));",
+              "  console.log('Ranking:', JSON.stringify(ranking));",
+              "  pm.visualizer.set(TEMPLATE, { ranking, modelNames, grid });",
+              "})();"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tags",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "tags"
+          ]
+        },
+        "description": "Lists installed models, then (in the Tests script) runs 8 English⇄Hindi tests on each model. Results → Visualize tab."
+      }
+    }
+  ]
+}

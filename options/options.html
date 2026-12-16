@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>WordWise Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/icon48.png" alt="" width="40" height="40" />
+      <div>
+        <h1>WordWise Settings</h1>
+        <p class="muted">Select a word on any page → right-click → <b>Explain with WordWise</b>.</p>
+      </div>
+    </header>
+
+    <form id="form">
+      <h2>1. Choose your AI</h2>
+      <div class="providers" role="radiogroup">
+        <label class="provider">
+          <input type="radio" name="provider" value="gemini" />
+          <span class="p-title">☁️ Cloud — Gemini <small>(recommended)</small></span>
+          <span class="p-desc">Best quality &amp; fastest, especially for Hindi. Needs a free Google API key — takes 1 minute.</span>
+        </label>
+        <label class="provider">
+          <input type="radio" name="provider" value="ollama" />
+          <span class="p-title">🖥️ Local — Ollama</span>
+          <span class="p-desc">Free, unlimited &amp; private, but you must install Ollama on your computer first. Needs ~3 GB free RAM.</span>
+        </label>
+      </div>
+
+      <!-- Ollama -->
+      <section id="ollamaBox" class="box" hidden>
+        <div class="steps">
+          <b>First-time setup (5 minutes):</b>
+          <ol>
+            <li>Install Ollama from <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a> and open it.</li>
+            <li>Open a terminal (PowerShell) and download a model:
+              <div class="cmd"><code>ollama pull qwen2.5:3b</code><button type="button" class="copy" data-copy="ollama pull qwen2.5:3b">Copy</button></div>
+              <span class="hint">Low-RAM PC (≤ 8 GB)? Use <code>qwen2.5:1.5b</code> instead — faster but simpler answers.</span>
+            </li>
+            <li>Click <b>Test connection</b> below.</li>
+          </ol>
+          <details>
+            <summary>Test says "blocked"?</summary>
+            <p>Run this in PowerShell, then quit Ollama from the system tray and open it again:</p>
+            <div class="cmd"><code>setx OLLAMA_ORIGINS "chrome-extension://*"</code><button type="button" class="copy" data-copy='setx OLLAMA_ORIGINS "chrome-extension://*"'>Copy</button></div>
+          </details>
+        </div>
+
+        <label for="ollamaModel">Model</label>
+        <input id="ollamaModel" list="ollamaModels" spellcheck="false" />
+        <datalist id="ollamaModels"></datalist>
+        <p class="hint" id="ollamaHint">Pick one of the models you've downloaded with <code>ollama pull</code>.</p>
+
+        <details>
+          <summary>Advanced</summary>
+          <label for="ollamaUrl">Ollama address</label>
+          <input id="ollamaUrl" spellcheck="false" />
+          <p class="hint">Default: http://localhost:11434. Change only if you run Ollama on a different port (it must be on this computer).</p>
+        </details>
+      </section>
+
+      <!-- Gemini -->
+      <section id="geminiBox" class="box" hidden>
+        <div class="steps">
+          <b>Get your free key (1 minute):</b>
+          <ol>
+            <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.</li>
+            <li>Click <b>Create API key</b> and copy it.</li>
+            <li>Paste it below, then click <b>Save</b> and <b>Test connection</b>.</li>
+          </ol>
+        </div>
+        <label for="apiKey">Gemini API key</label>
+        <div class="row">
+          <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false" />
+          <button type="button" id="toggleKey" class="ghost">Show</button>
+        </div>
+        <p class="hint">
+          Get a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>
+          (has a free daily allowance). Stored only in this browser, sent only to Google.
+        </p>
+
+        <label for="model">Gemini model</label>
+        <input id="model" list="geminiModels" spellcheck="false" />
+        <datalist id="geminiModels">
+          <option value="gemini-3.8-flash"></option>
+          <option value="gemini-3-flash-preview"></option>
+        </datalist>
+        <p class="hint" id="geminiHint">A Gemini 3 "flash" model is fast and cheap. If a model is retired, WordWise switches to the newest one automatically.</p>
+      </section>
+
+      <h2>2. Your language</h2>
+      <select id="targetLanguage"></select>
+      <p class="hint">English text is translated into this language. Text in this language is translated into English.</p>
+
+      <h2>3. Usage tracking <small class="muted">(optional, AI Governance)</small></h2>
+      <p class="hint">
+        Counts each AI call (model, tokens, time) for your organisation's AI Governance dashboard and enforces its
+        quotas. Only these numbers and your email are sent, never the text you select. Leave empty to turn it off.
+      </p>
+      <label for="govUrl">Gateway URL</label>
+      <input id="govUrl" placeholder="http://localhost:8000" spellcheck="false" />
+      <label for="govKey">Gateway key</label>
+      <div class="row">
+        <input id="govKey" type="password" placeholder="sk-gov-…" autocomplete="off" spellcheck="false" />
+        <button type="button" id="toggleGovKey" class="ghost">Show</button>
+      </div>
+      <label for="userEmail">Your email</label>
+      <input id="userEmail" type="email" placeholder="you@company.com" spellcheck="false" />
+      <p class="hint">Usage is shown per user under this email.</p>
+      <div class="actions">
+        <button type="button" id="govTest" class="ghost">Test gateway</button>
+        <span id="govStatus" role="status"></span>
+      </div>
+      <p class="hint" id="govLast">Last report: none yet. Look up a word, then check here.</p>
+
+      <div class="actions">
+        <button type="submit">Save</button>
+        <button type="button" id="test" class="ghost">Test connection</button>
+        <span id="status" role="status"></span>
+      </div>
+    </form>
+
+    <section class="help">
+      <h2>How to use</h2>
+      <ol>
+        <li>Select a word, phrase or sentence on any website.</li>
+        <li>Right-click and choose <b>Explain "…" with WordWise</b>, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>.</li>
+        <li>Click any similar word to look it up too. Click 🔊 to hear it.</li>
+        <li>Review the words you've looked up from the toolbar icon.</li>
+      </ol>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

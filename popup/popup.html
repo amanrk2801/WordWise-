@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>WordWise</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../icons/icon32.png" alt="" width="24" height="24" />
+    <h1>My Words</h1>
+    <span id="count" class="muted"></span>
+    <button id="settings" class="ghost" title="Settings">⚙</button>
+  </header>
+
+  <div id="noKey" class="warn" hidden>
+    Gemini is selected but has no API key. <button id="addKey" class="link">Open settings</button>
+  </div>
+
+  <input id="search" type="search" placeholder="Search your words…" />
+
+  <ul id="list"></ul>
+  <p id="empty" class="muted center" hidden>
+    No words yet.<br />Select a word on any page → right-click → <b>Explain with WordWise</b>.
+  </p>
+
+  <footer>
+    <button id="clear" class="link danger">Clear list</button>
+    <span class="muted">Tip: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></span>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
