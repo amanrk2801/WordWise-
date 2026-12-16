@@ -1,7 +1,7 @@
 # WordWise — learn English while you read
 
 Select any word, phrase or sentence on a website, right-click → **Explain "…" with WordWise**
-(or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>). A small popup shows
+(or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>). A small popup shows:
 
 - Pronunciation (IPA) and 🔊 listen
 - Translation (English ⇄ your language, e.g. Hindi)
