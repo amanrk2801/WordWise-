@@ -1,8 +1,13 @@
 // WordWise in-page popup. Injected on demand by background.js.
+// Also loaded by popup/popup.html, where the card is shown inside the toolbar popup ("inline").
 // Wrapped in an IIFE so repeated injections don't redeclare anything.
 (() => {
   if (window.__wordwiseLoaded) return;
   window.__wordwiseLoaded = true;
+
+  // Only our own toolbar popup can use inline mode, never a web page.
+  const inlineMount = location.origin === new URL(chrome.runtime.getURL('')).origin
+    ? document.getElementById('result') : null;
 
   const CSS = `
     :host { all: initial; }
@@ -18,6 +23,7 @@
       box-shadow: 0 12px 40px rgba(20, 22, 40, .18), 0 2px 8px rgba(20, 22, 40, .08);
       animation: pop .14s ease-out;
     }
+    .card.inline { width: 100%; max-height: 440px; box-shadow: none; animation: none; }
     @media (prefers-color-scheme: dark) {
       .card {
         --bg: #1d1f27; --fg: #e9eaf0; --muted: #a0a5b5; --line: #30333f; --soft: #262833;
@@ -96,6 +102,13 @@
     if (msg?.type === 'WORDWISE_OPEN') open(msg.text);
   });
 
+  if (inlineMount) {
+    window.wordwise = {
+      search(text) { stack = []; ensureUI(); lookup(text, ''); },
+      close() { if (host) close(); },
+    };
+  }
+
   function open(textFromMenu) {
     const sel = window.getSelection();
     let text = String(sel?.toString() || textFromMenu || '').replace(/\s+/g, ' ').trim();
@@ -160,10 +173,16 @@
   function ensureUI() {
     if (host?.isConnected) return;
     host = document.createElement('wordwise-popup');
-    host.style.cssText = 'all: initial; position: absolute; top: 0; left: 0; z-index: 2147483647;';
+    host.style.cssText = inlineMount
+      ? 'all: initial; display: block;'
+      : 'all: initial; position: absolute; top: 0; left: 0; z-index: 2147483647;';
     root = host.attachShadow({ mode: 'open' });
-    card = el('div', { class: 'card', role: 'dialog', 'aria-label': 'WordWise' });
+    card = el('div', { class: `card${inlineMount ? ' inline' : ''}`, role: 'dialog', 'aria-label': 'WordWise' });
     root.append(el('style', {}, CSS), card);
+    if (inlineMount) {
+      inlineMount.append(host);
+      return;
+    }
     document.documentElement.append(host);
     document.addEventListener('mousedown', onOutsideClick, true);
     document.addEventListener('keydown', onKeyDown, true);
@@ -177,6 +196,7 @@
     speechSynthesis.cancel();
     host?.remove();
     host = root = card = null;
+    inlineMount?.dispatchEvent(new Event('wordwise-close'));
     document.removeEventListener('mousedown', onOutsideClick, true);
     document.removeEventListener('keydown', onKeyDown, true);
   }
@@ -190,7 +210,7 @@
   }
 
   function position() {
-    if (!host || !card) return;
+    if (!host || !card || inlineMount) return;
     const w = Math.min(380, innerWidth - 24);
     card.style.width = `${w}px`;
     const h = card.offsetHeight;

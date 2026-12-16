@@ -25,6 +25,7 @@ function render() {
   $('count').textContent = history.length ? `(${history.length})` : '';
   $('empty').hidden = history.length > 0;
   $('clear').hidden = history.length === 0;
+  $('noMatch').hidden = !q || items.length > 0 || history.length === 0;
 
   const list = $('list');
   list.replaceChildren();
@@ -58,7 +59,32 @@ async function init() {
   render();
 }
 
-$('search').addEventListener('input', render);
+function showResult(show) {
+  $('result').hidden = !show;
+  $('words').hidden = show;
+}
+
+// Typing filters the saved words; Enter / Search looks the text up with the AI (see content.js).
+$('search').addEventListener('input', () => {
+  window.wordwise.close(); // back to the list (also cancels a running lookup)
+  render();
+});
+$('searchForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = $('search').value.replace(/\s+/g, ' ').trim();
+  if (!text) return;
+  showResult(true);
+  window.wordwise.search(text);
+});
+$('result').addEventListener('wordwise-close', () => showResult(false));
+
+// Finished lookups are saved by background.js → keep the list up to date.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes.history) return;
+  history = changes.history.newValue || [];
+  render();
+});
+
 $('settings').addEventListener('click', () => chrome.runtime.openOptionsPage());
 $('addKey').addEventListener('click', () => chrome.runtime.openOptionsPage());
 $('clear').addEventListener('click', async () => {

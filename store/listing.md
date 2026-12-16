@@ -24,6 +24,8 @@ Improve your English while you read. Select any word, phrase or sentence on any 
 • Common usage — where the word is used (business, sports, daily life…)
 • 🔊 Listen — hear the word, translation and examples
 
+Want to check a word that isn't on the page? Click the toolbar icon and type it in the search box.
+
 Every word you look up is saved in "My Words" (toolbar icon) so you can review it later.
 
 Choose your AI:

@@ -17,17 +17,26 @@
     Gemini is selected but has no API key. <button id="addKey" class="link">Open settings</button>
   </div>
 
-  <input id="search" type="search" placeholder="Search your words…" />
+  <form id="searchForm">
+    <input id="search" type="search" placeholder="Type any word or sentence…" aria-label="Search any word" maxlength="600" autocomplete="off" autofocus />
+    <button type="submit" class="primary">Search</button>
+  </form>
 
+  <div id="result" hidden></div>
+
+  <div id="words">
   <ul id="list"></ul>
+  <p id="noMatch" class="muted center" hidden>Not in your saved words.<br />Press <kbd>Enter</kbd> to look it up.</p>
   <p id="empty" class="muted center" hidden>
-    No words yet.<br />Select a word on any page → right-click → <b>Explain with WordWise</b>.
+    No words yet.<br />Type a word above, or select one on any page → right-click → <b>Explain with WordWise</b>.
   </p>
+  </div>
 
   <footer>
     <button id="clear" class="link danger">Clear list</button>
     <span class="muted">Tip: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></span>
   </footer>
+  <script src="../content.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

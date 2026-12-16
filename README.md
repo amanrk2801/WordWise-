@@ -11,7 +11,9 @@ Select any word, phrase or sentence on a website, right-click → **Explain "…
 - Example sentences with translations, and 🔊 listen
 - Common usage — where the word is used (🏢 Business, ⚽ Sports…)
 
-Every lookup is saved to **My Words** (click the toolbar icon).
+Or click the toolbar icon, type any word or sentence in the search box and press <kbd>Enter</kbd>.
+
+Every lookup is saved to **My Words** (click the toolbar icon). Typing in the search box also filters your saved words.
 
 ## Choose your AI (Settings)
 
